@@ -1,0 +1,291 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Employee Information</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f6f9;
+            margin: 0;
+            padding: 30px;
+            color: #333;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: auto;
+            background-color: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 3px 12px rgba(0, 0, 0, 0.1);
+        }
+
+        h1 {
+            text-align: center;
+            color: #263b5e;
+        }
+
+        p {
+            text-align: center;
+            line-height: 1.6;
+        }
+
+        .button-container {
+            text-align: center;
+            margin: 25px 0;
+        }
+
+        button {
+            background-color: #263b5e;
+            color: white;
+            border: none;
+            padding: 13px 25px;
+            font-size: 16px;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: #426b9b;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+
+        th, td {
+            border: 1px solid #ddd;
+            padding: 12px;
+            text-align: left;
+        }
+
+        th {
+            background-color: #263b5e;
+            color: white;
+        }
+
+        tr:nth-child(even) {
+            background-color: #f2f5f9;
+        }
+
+        .documentation {
+            background-color: #eef3f9;
+            padding: 20px;
+            margin-top: 30px;
+            border-radius: 8px;
+        }
+
+        .documentation h2 {
+            color: #263b5e;
+        }
+
+        #message {
+            text-align: center;
+            margin: 15px;
+        }
+
+        [hidden] {
+            display: none !important;
+        }
+
+        @media (max-width: 700px) {
+            .container {
+                padding: 15px;
+            }
+
+            .table-container {
+                overflow-x: auto;
+            }
+
+            table {
+                min-width: 750px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <main class="container">
+
+        <h1>Employee Information System</h1>
+
+        <p>
+            Welcome to the Employee Information System.
+            Click the button below to view employee details.
+        </p>
+
+        <div class="button-container">
+            <button type="button" id="toggleButton">
+                Get Employee Data
+            </button>
+        </div>
+
+        <p id="message" aria-live="polite">
+            Employee information is currently hidden.
+        </p>
+
+        <div class="table-container" id="tableContainer" hidden>
+            <table id="employeeTable">
+                <thead>
+                    <tr>
+                        <th>Employee ID</th>
+                        <th>First Name</th>
+                        <th>Last Name</th>
+                        <th>Title</th>
+                        <th>Division</th>
+                        <th>Building</th>
+                        <th>Room</th>
+                    </tr>
+                </thead>
+
+                <tbody id="employeeData"></tbody>
+            </table>
+        </div>
+
+        <section class="documentation">
+
+            <h2>AI Code Documentation</h2>
+
+            <p>
+                Generative AI was used to help update the original
+                JavaScript code from the GeeksforGeeks tutorial.
+                The new code allows the employee table to be
+                displayed and hidden using the same button.
+            </p>
+
+            <p>
+                When the user clicks "Get Employee Data",
+                the employee information is loaded from the
+                XML file and displayed in the table.
+                The button text then changes to
+                "Close Employee Data".
+            </p>
+
+            <p>
+                When the user clicks the button again,
+                the table becomes hidden and the button
+                text changes back to "Get Employee Data".
+            </p>
+
+        </section>
+
+    </main>
+
+    <script>
+
+        const toggleButton = document.getElementById("toggleButton");
+        const tableContainer = document.getElementById("tableContainer");
+        const employeeData = document.getElementById("employeeData");
+        const message = document.getElementById("message");
+
+        let dataLoaded = false;
+        let isVisible = false;
+
+        function loadXMLDoc() {
+
+            fetch("employee.xml")
+                .then(response => {
+                    if (!response.ok) {
+                        throw new Error("Unable to load employee.xml");
+                    }
+
+                    return response.text();
+                })
+
+                .then(xmlText => {
+
+                    const parser = new DOMParser();
+                    const xmlDoc = parser.parseFromString(
+                        xmlText, "application/xml"
+                    );
+
+                    if (xmlDoc.querySelector("parsererror")) {
+                        throw new Error("The XML file contains an error.");
+                    }
+
+                    const employees =
+                        xmlDoc.getElementsByTagName("employee");
+
+                    employeeData.innerHTML = "";
+
+                    for (let i = 0; i < employees.length; i++) {
+
+                        const employee = employees[i];
+
+                        const row = document.createElement("tr");
+
+                        const fields = [
+                            employee.getAttribute("id"),
+                            employee.querySelector("firstname").textContent,
+                            employee.querySelector("lastname").textContent,
+                            employee.querySelector("title").textContent,
+                            employee.querySelector("division").textContent,
+                            employee.querySelector("building").textContent,
+                            employee.querySelector("room").textContent
+                        ];
+
+                        fields.forEach(value => {
+                            const cell = document.createElement("td");
+                            cell.textContent = value;
+                            row.appendChild(cell);
+                        });
+
+                        employeeData.appendChild(row);
+                    }
+
+                    dataLoaded = true;
+                    isVisible = true;
+
+                    tableContainer.hidden = false;
+                    toggleButton.textContent = "Close Employee Data";
+
+                    message.textContent =
+                        "Showing " + employees.length + " employees.";
+
+                })
+
+                .catch(error => {
+                    message.textContent = error.message;
+                });
+        }
+
+        toggleButton.addEventListener("click", function () {
+
+            if (!isVisible) {
+
+                if (!dataLoaded) {
+                    loadXMLDoc();
+                } else {
+                    tableContainer.hidden = false;
+                    isVisible = true;
+
+                    toggleButton.textContent = "Close Employee Data";
+                    message.textContent =
+                        "Employee information is now displayed.";
+                }
+
+            } else {
+
+                tableContainer.hidden = true;
+                isVisible = false;
+
+                toggleButton.textContent = "Get Employee Data";
+                message.textContent =
+                    "Employee information is currently hidden.";
+
+            }
+
+        });
+
+    </script>
+
+</body>
+</html>
