@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>How Payment Method Identifiers Are Used | Payment Method Identifiers Guide</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>Payment Method Identifiers</h1>
+    <p>A W3C standard for naming the ways people pay online</p>
+  </header>
+
+  <nav>
+    <a href="index.html">What Is It?</a>
+    <a href="why.html">Why It Matters</a>
+    <a href="how.html">How It Is Used</a>
+    <a href="sources.html">Sources</a>
+  </nav>
+
+  <main>
+    <h2>How Is It Used?</h2>
+
+    <p>Developers use payment method identifiers inside the Payment Request API. When a website creates a payment request, it gives the browser a list of payment methods that it accepts. Each item in the list has a property called <code>supportedMethods</code>, and the value of that property is the identifier. The browser then checks which of those methods the customer can use. If a match is found, the browser shows a payment screen to the customer.</p>
+
+    <h3>Example: A Payment Request</h3>
+    <pre><code>const paymentMethods = [
+  {
+    supportedMethods: "https://example.com/pay"
+  }
+];
+
+const paymentDetails = {
+  total: {
+    label: "Total",
+    amount: { currency: "USD", value: "15.00" }
+  }
+};
+
+const request = new PaymentRequest(paymentMethods, paymentDetails);</code></pre>
+
+    <p>In this example, the identifier is the web address <code>https://example.com/pay</code>. The first part of the code lists the payment methods the store accepts. The second part describes the total cost, which is fifteen dollars. The last line creates the request using both pieces. A real store would then call the <code>show()</code> method to display the payment screen to the customer.</p>
+
+    <h3>Example: Valid and Invalid Identifiers</h3>
+    <ul>
+      <li><code>https://example.com/pay</code> is valid because it is a secure web address.</li>
+      <li><code>https://example.com/pay?version=1</code> is also valid, since extra details can follow the address.</li>
+      <li><code>http://username:password@example.com/pay</code> is invalid because it contains a username and password.</li>
+      <li><code>unknown://example.com/pay</code> is invalid because it uses an unknown address type.</li>
+    </ul>
+
+    <p>The standard also describes the second kind of identifier, the standardized identifier. This kind is a short word made of lowercase letters and numbers, and it must start with a letter. These words are meant to be approved by the W3C and listed in a public registry. At the time of the 2022 Recommendation, the registry did not list any standardized identifiers. That is why most real websites today use the web address style.</p>
+  </main>
+
+  <footer>
+    <p>CSIT 210 Lab 10 | Bishal Budhathoki</p>
+  </footer>
+</body>
+</html>
