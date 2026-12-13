@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>How It Is Used | Payment Method Identifiers</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>Payment Method Identifiers</h1>
+    <p>A web standard for naming the ways people pay online</p>
+  </header>
+
+  <nav>
+    <a href="index.html">What Is It?</a>
+    <a href="why.html">Why It Matters</a>
+    <a href="how.html">How It Is Used</a>
+    <a href="sources.html">Sources</a>
+  </nav>
+
+  <main>
+    <h2>How Is It Used?</h2>
+
+    <p>Developers use payment method identifiers inside the Payment Request API. A website gives the browser a list of the payment methods it accepts. Each item in the list has a property called supportedMethods. The value of that property is the identifier. The browser then checks which methods the customer can use and shows a payment screen.</p>
+
+    <h3>Example: Telling the Browser Which Method a Store Accepts</h3>
+    <pre>supportedMethods: "https://example.com/pay"</pre>
+
+    <p>In this example, the identifier is the web address https://example.com/pay. A store would put this line inside its payment request code. The browser reads the address and looks for a payment app that uses the same name. If it finds one, the customer can pay with it. If it does not, the browser knows that method is not available.</p>
+
+    <h3>Example: Valid and Invalid Identifiers</h3>
+    <ul>
+      <li>https://example.com/pay is valid because it is a secure web address.</li>
+      <li>https://example.com/pay?version=1 is valid because extra details can come after the address.</li>
+      <li>http://username:password@example.com/pay is invalid because it has a username and password.</li>
+      <li>unknown://example.com/pay is invalid because it uses an unknown address type.</li>
+    </ul>
+
+    <p>The standard also describes the second kind of identifier, called a standardized identifier. This is a short word with lowercase letters and numbers, and it must start with a letter. The W3C is supposed to approve these words and list them in a public registry. When the 2022 version of the standard was published, the registry had no words listed yet. That is why most websites use the web address style today.</p>
+  </main>
+
+  <footer>
+    <p>CSIT 210 Lab 10 | Bishal Budhathoki</p>
+  </footer>
+</body>
+</html>
